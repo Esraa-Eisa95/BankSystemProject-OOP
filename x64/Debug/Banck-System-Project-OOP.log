@@ -1,0 +1,70 @@
+﻿  Banck-System-Project-OOP.cpp
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsString.h(2,10): warning C4067: unexpected tokens following preprocessor directive - expected a newline
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsString.h(37,24): warning C4267: 'return': conversion from 'size_t' to 'short', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsString.h(42,23): warning C4267: 'return': conversion from 'size_t' to 'short', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsString.h(54,24): warning C4267: '=': conversion from 'size_t' to 'short', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsString.h(187,20): warning C4267: 'return': conversion from 'size_t' to 'short', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsString.h(318,24): warning C4267: '=': conversion from 'size_t' to 'short', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsString.h(368,16): warning C4267: 'initializing': conversion from 'size_t' to 'short', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsUtil.h(79,5): warning C4102: 'defualt': unreferenced label
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsUser.h(188,12): warning C4240: nonstandard extension used: access to 'clsUser::stLoginRegisterRecord' now defined to be 'public', previously it was defined to be 'private'
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+      C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsUser.h(29,12):
+      see declaration of 'clsUser::stLoginRegisterRecord'
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsInputValidate.h(131,33): warning C4390: ';': empty controlled statement found; is this the intent?
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsBankClient.h(210,9): warning C4240: nonstandard extension used: access to 'clsBankClient::stTrnsferLogRecord' now defined to be 'public', previously it was defined to be 'private'
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+      C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsBankClient.h(88,9):
+      see declaration of 'clsBankClient::stTrnsferLogRecord'
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsBankClient.h(34,56): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsBankClient.h(98,33): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsBankClient.h(99,42): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsBankClient.h(100,43): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsBankClient.h(447,15): warning C4244: '+=': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsBankClient.h(459,16): warning C4244: '-=': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsTotalBalanceScreen.h(56,82): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsTransferScreen.h(42,52): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsTransferScreen.h(47,56): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  (compiling source file 'Banck-System-Project-OOP.cpp')
+  
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\Banck-System-Project-OOP.cpp(13,41): warning C4390: ';': empty controlled statement found; is this the intent?
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsBankClient.h(398,1): warning C4715: 'clsBankClient::Save': not all control paths return a value
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsBankClient.h(464,1): warning C4715: 'clsBankClient::Withdraw': not all control paths return a value
+C:\Users\LENOVO\Desktop\Israa c++\course11\Banck-System-Project-OOP\clsUser.h(355,1): warning C4715: 'clsUser::Save': not all control paths return a value
+  Banck-System-Project-OOP.vcxproj -> C:\Users\LENOVO\Desktop\Israa c++\course11\x64\Debug\Bank-System-Project-OOP.exe

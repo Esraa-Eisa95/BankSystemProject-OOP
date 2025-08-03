@@ -1,0 +1,513 @@
+#pragma once
+#include<iostream>
+#include<string>
+#include"clsPerson.h"
+#include"clsString.h"
+#include"clsUtil.h"
+#include<vector>
+#include<fstream>
+#include"Global.h"
+
+
+using namespace std;
+
+class clsBankClient : public clsPerson // clsperson is inhirited whithin  clsBankClass
+{
+private:
+
+	enum enMode { EmptyMode = 0, UpdateMode = 1, AddNewMode = 2 };
+	enMode _Mode;
+
+	string _AccountNumber;
+	string _PinCode;
+	float  _Balance;
+	bool _MarkedForDelete = false;
+
+	struct stTransferLogRecord;
+
+	static clsBankClient _ConvertLinetoClientObject(string Line, string Seperator = "#//#")
+	{
+		vector<string> vClientData;
+		vClientData = clsString::Split(Line, Seperator);
+
+		return clsBankClient(enMode::UpdateMode, vClientData[0], vClientData[1], vClientData[2],
+			vClientData[3], vClientData[4], vClientData[5], stod(vClientData[6]));
+
+	}
+
+	static clsBankClient _GetEmptyClientObject()
+	{
+		return clsBankClient(enMode::EmptyMode, " ", " ", " ", " ", " ", " ", 0);
+	}
+
+	static  vector <clsBankClient> _LoadClientsDataFromFile()
+	{
+
+		vector <clsBankClient> vClients;
+
+		fstream MyFile;
+		MyFile.open("ClientBank.txt", ios::in);//read Mode
+
+		if (MyFile.is_open())
+		{
+
+			string Line;
+
+
+			while (getline(MyFile, Line))
+			{
+
+				clsBankClient Client = _ConvertLinetoClientObject(Line);
+
+				vClients.push_back(Client);
+			}
+
+			MyFile.close();
+
+		}
+
+		return vClients;
+	}
+
+	static string _ConverClientObjectToLine(clsBankClient Client, string Seperator = "#//#")
+	{
+
+		string stClientRecord = "";
+		stClientRecord += Client.FirstName + Seperator;
+		stClientRecord += Client.LastName + Seperator;
+		stClientRecord += Client.Email + Seperator;
+		stClientRecord += Client.Phone + Seperator;
+		stClientRecord += Client.AccountNumber() + Seperator;
+		stClientRecord += Client.PinCode + Seperator;
+		stClientRecord += to_string(Client.Balance);
+
+		return stClientRecord;
+
+	}
+
+	struct stTrnsferLogRecord;
+
+	static stTrnsferLogRecord _ConvertTransferLogLineToRecord(string Line, string Seperator = "#//#")
+	{
+		stTrnsferLogRecord TrnsferLogRecord;
+
+		vector <string> vTrnsferLogRecordLine = clsString::Split(Line, Seperator);
+		TrnsferLogRecord.DateTime = vTrnsferLogRecordLine[0];
+		TrnsferLogRecord.SourceAccountNumber = vTrnsferLogRecordLine[1];
+		TrnsferLogRecord.DestinationAccountNumber = vTrnsferLogRecordLine[2];
+		TrnsferLogRecord.Amount = stod(vTrnsferLogRecordLine[3]);
+		TrnsferLogRecord.srcBalanceAfter = stod(vTrnsferLogRecordLine[4]);
+		TrnsferLogRecord.destBalanceAfter = stod(vTrnsferLogRecordLine[5]);
+		TrnsferLogRecord.UserName = vTrnsferLogRecordLine[6];
+
+		return TrnsferLogRecord;
+
+	}
+
+	static void _SaveCleintsDataToFile(vector <clsBankClient> vClients)
+	{
+
+		fstream MyFile;
+		MyFile.open("ClientBank.txt", ios::out);//overwrite
+
+		string DataLine;
+
+		if (MyFile.is_open())
+		{
+
+			for (clsBankClient C : vClients)
+			{
+				if (C.MarkedForDeleted() == false)
+				{
+					DataLine = _ConverClientObjectToLine(C);
+					MyFile << DataLine << endl;
+				}
+			}
+
+			MyFile.close();
+
+		}
+
+	}
+
+	void _AddDataLineToFile(string  stDataLine)
+	{
+		fstream MyFile;
+		MyFile.open("ClientBank.txt", ios::out | ios::app);
+
+		if (MyFile.is_open())
+		{
+
+			MyFile << stDataLine << endl;
+
+			MyFile.close();
+		}
+
+	}
+
+	void _Update()
+	{
+		vector <clsBankClient> _vClients;
+		_vClients = _LoadClientsDataFromFile();
+
+		for (clsBankClient& C : _vClients)
+		{
+			if (C.AccountNumber() == AccountNumber())
+			{
+				C = *this;
+				break;
+			}
+
+		}
+
+		_SaveCleintsDataToFile(_vClients);
+
+	}
+
+	void _AddNew()
+	{
+		_AddDataLineToFile(_ConverClientObjectToLine(*this));
+	}
+
+	void  _RegisterTransferLog(clsBankClient DestinationClient
+		, double Amount, string UserName)
+	{
+
+		string stDataLine = _PrepareTransferLogRecord(DestinationClient, Amount, UserName);
+
+		fstream MyFile;
+		MyFile.open("TransferLog.txt", ios::out | ios::app);
+
+		if (MyFile.is_open())
+		{
+
+			MyFile << stDataLine << endl;
+
+			MyFile.close();
+		}
+	}
+
+	string _PrepareTransferLogRecord(clsBankClient DestinationClient,
+		double Amount, string Username, string Seperator = "#//#")
+	{
+
+		string TransferRecord = "";
+		TransferRecord += clsDate::GetSystemDateTimeString() + Seperator;
+		TransferRecord += AccountNumber() + Seperator;
+		TransferRecord += DestinationClient.AccountNumber() + Seperator;
+		TransferRecord += to_string(Amount) + Seperator;
+		TransferRecord += to_string(Balance) + Seperator;
+		TransferRecord += to_string(DestinationClient.Balance) + Seperator;
+		TransferRecord += Username;
+
+
+		return TransferRecord;
+	}
+
+
+public:
+
+	struct stTrnsferLogRecord
+	{
+		string DateTime;
+		string SourceAccountNumber;
+		string DestinationAccountNumber;
+		float Amount;
+		float srcBalanceAfter;
+		float destBalanceAfter;
+		string UserName;
+
+	};
+
+
+	clsBankClient(enMode Mode, string FirstName, string LastName, string Email, string Phone,
+		string AccountNumber, string PinCode, float Balance) :
+		clsPerson(FirstName, LastName, Email, Phone)
+
+	{
+		_Mode = Mode;
+		_AccountNumber = AccountNumber;
+		_PinCode = PinCode;
+		_Balance = Balance;
+	}
+
+
+	bool IsEmpty()
+	{
+		return(_Mode == enMode::EmptyMode);
+	}
+
+	string AccountNumber()
+	{
+		return _AccountNumber; //Read Only Proprety
+	}
+
+	void SetPinCode(string PinCode)
+	{
+		_PinCode = PinCode;
+	}
+
+	string GetPinCode()
+	{
+		return _PinCode;
+	}
+
+	__declspec(property(get = GetPinCode, put = SetPinCode))string PinCode;
+
+	void SetBalance(float Balance)
+	{
+		_Balance = Balance;
+	}
+
+	float GetBalance()
+	{
+		return _Balance;
+	}
+
+	__declspec(property(get = GetBalance, put = SetBalance)) float Balance;
+
+	string FullName()
+	{
+		return clsPerson::FirstName + " " + clsPerson::LastName;
+	}
+
+	static clsBankClient Find(string AccountNumber)
+	{
+
+
+		fstream MyFile;
+		MyFile.open("ClientBank.txt", ios::in);//read Mode
+
+		if (MyFile.is_open())
+		{
+
+			string Line;
+			while (getline(MyFile, Line))
+			{
+
+				clsBankClient Client = _ConvertLinetoClientObject(Line);
+				if (Client.AccountNumber() == AccountNumber)
+				{
+					MyFile.close();
+					return Client;
+				}
+
+			}
+
+			MyFile.close();
+
+		}
+
+		return _GetEmptyClientObject();
+
+
+	}
+
+	static clsBankClient Find(string AccountNumber, string PinCode)
+	{
+
+
+		fstream MyFile;
+		MyFile.open("ClientBank.txt", ios::in);//read Mode
+
+		if (MyFile.is_open())
+		{
+
+			string Line;
+			while (getline(MyFile, Line))
+			{
+
+				clsBankClient Client = _ConvertLinetoClientObject(Line);
+				if (Client.AccountNumber() == AccountNumber && Client.PinCode == PinCode)
+				{
+					MyFile.close();
+					return Client;
+				}
+
+			}
+
+			MyFile.close();
+
+		}
+
+		return _GetEmptyClientObject();
+
+	}
+
+	static bool IsClientExist(string AccountNumber)
+	{
+
+		clsBankClient Client1 = clsBankClient::Find(AccountNumber);
+		return (!Client1.IsEmpty());
+	}
+
+	enum enSaveResult { svFailedEmptyObject = 0, svSucceeded = 1, svFailedAccountNumberExists };
+
+	static  clsBankClient GetAddNewClientObject(string AccountNumber)
+	{
+		return clsBankClient(enMode::AddNewMode, "", "", "", "", AccountNumber, "", 0);
+	}
+
+	enSaveResult Save()
+	{
+
+		switch (_Mode)
+		{
+		case enMode::EmptyMode:
+		{
+			if (IsEmpty())
+			{
+
+				return enSaveResult::svFailedEmptyObject;
+
+			}
+
+		}
+
+		case enMode::UpdateMode:
+		{
+
+
+			_Update();
+
+			return enSaveResult::svSucceeded;
+
+			break;
+		}
+
+		case enMode::AddNewMode:
+		{
+			//This will add new record to file or database
+			if (clsBankClient::IsClientExist(_AccountNumber))
+			{
+				return enSaveResult::svFailedAccountNumberExists;
+			}
+			else
+			{
+				_AddNew();
+
+				//We need to set the mode to update after add new
+				_Mode = enMode::UpdateMode;
+				return enSaveResult::svSucceeded;
+			}
+
+			break;
+		}
+		}
+
+	}
+
+	bool MarkedForDeleted()
+	{
+		return _MarkedForDelete;
+	}
+
+	bool Delete()
+	{
+		vector <clsBankClient> _vClients;
+		_vClients = _LoadClientsDataFromFile();
+
+		for (clsBankClient& C : _vClients)
+		{
+			if (C.AccountNumber() == _AccountNumber)
+			{
+				C._MarkedForDelete = true;
+				break;
+			}
+
+		}
+
+		_SaveCleintsDataToFile(_vClients);
+
+		*this = _GetEmptyClientObject();
+
+		return true;
+
+	}
+
+	static vector <clsBankClient> GetClientList()
+	{
+		return _LoadClientsDataFromFile();
+	}
+
+	static double GetTotalBalances()
+	{
+		vector <clsBankClient> vClients = clsBankClient::GetClientList();
+		double TotalBalances = 0;
+		for (clsBankClient Client : vClients)
+		{
+			TotalBalances += Client.Balance;
+		}
+
+		return TotalBalances;
+	}
+
+	void Deposit(double Amount)
+	{
+		_Balance += Amount;
+		Save();
+	}
+
+	bool Withdraw(double Amount)
+	{
+		if (Amount > _Balance)
+		{
+			return false;
+		}
+		else
+		{
+			_Balance -= Amount;
+			Save();
+
+		}
+
+	}
+
+	bool Transfer(double Amount, clsBankClient& DestinationClient,string Username)
+	{
+		if (Amount > Balance)
+		{
+			return false;
+		}
+
+		Withdraw(Amount);
+		DestinationClient.Deposit(Amount);
+		_RegisterTransferLog(DestinationClient, Amount, Username);
+		return true;
+	}
+
+	static  vector <stTrnsferLogRecord> GetTransfersLogList()
+	{
+		vector <stTrnsferLogRecord> vTransferLogRecord;
+
+		fstream MyFile;
+		MyFile.open("TransferLog.txt", ios::in);//read Mode
+
+		if (MyFile.is_open())
+		{
+
+			string Line;
+
+			stTrnsferLogRecord TransferRecord;
+
+			while (getline(MyFile, Line))
+			{
+
+				TransferRecord = _ConvertTransferLogLineToRecord(Line);
+
+				vTransferLogRecord.push_back(TransferRecord);
+
+			}
+
+			MyFile.close();
+
+		}
+
+		return vTransferLogRecord;
+
+	}
+
+
+
+
+};
